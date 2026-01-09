@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bookstore Tasks Excel-Style with Search</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  body { font-family: 'Lexend', sans-serif; margin: 20px; }
+  .task-buttons { margin-bottom: 20px; flex-wrap: wrap; }
+  .task-buttons button { margin: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background-color: #f5f5f5; }
+</style>
+</head>
+<body>
+
+<section class="section">
+<div class="container">
+<h1 class="title has-text-centered">Bookstore Tasks Excel-Style with Search</h1>
+
+<!-- Screenshot Buttons -->
+<div class="task-buttons">
+  <button class="button is-primary" onclick="captureScreenshot('table-section','1-getallbooks.png')">Task 1</button>
+  <button class="button is-primary" onclick="captureScreenshot('search-isbn','2-getbooksbyISBN.png')">Task 2</button>
+  <button class="button is-primary" onclick="captureScreenshot('search-author','3-getbooksbyauthor.png')">Task 3</button>
+  <button class="button is-primary" onclick="captureScreenshot('search-title','4-getbooksbytitle.png')">Task 4</button>
+  <button class="button is-primary" onclick="captureScreenshot('search-review','5-getbookreview.png')">Task 5</button>
+  <button class="button is-primary" onclick="captureScreenshot('task-register','6-register.png')">Task 6</button>
+  <button class="button is-primary" onclick="captureScreenshot('task-login','7-login.png')">Task 7</button>
+  <button class="button is-primary" onclick="captureScreenshot('search-review','8-reviewadded.png')">Task 8</button>
+  <button class="button is-primary" onclick="captureScreenshot('search-review','9-deletereview.png')">Task 9</button>
+  <button class="button is-primary" onclick="captureScreenshot('async-section','10-async.png')">Task 10</button>
+  <button class="button is-primary" onclick="captureScreenshot('promise-isbn','11-isbn-promise.png')">Task 11</button>
+  <button class="button is-primary" onclick="captureScreenshot('promise-author','12-author-promise.png')">Task 12</button>
+  <button class="button is-primary" onclick="captureScreenshot('promise-title','13-title-promise.png')">Task 13</button>
+</div>
+
+<!-- User Registration -->
+<div class="box" id="task-register">
+  <h2 class="subtitle">Task 6: Register New User</h2>
+  <input id="reg-username" class="input" type="text" placeholder="Enter username">
+  <input id="reg-password" class="input mt-2" type="password" placeholder="Enter password">
+  <button class="button is-success mt-2" onclick="registerUser()">Register</button>
+  <div id="reg-result" class="mt-2"></div>
+</div>
+
+<!-- User Login -->
+<div class="box" id="task-login">
+  <h2 class="subtitle">Task 7: Login</h2>
+  <input id="login-username" class="input" type="text" placeholder="Username">
+  <input id="login-password" class="input mt-2" type="password" placeholder="Password">
+  <button class="button is-info mt-2" onclick="loginUser()">Login</button>
+  <div id="login-result" class="mt-2"></div>
+</div>
+
+<!-- Search Sections -->
+<div class="box" id="search-isbn">
+  <h2 class="subtitle">Task 2: Search by ISBN</h2>
+  <input id="isbn-input" class="input" type="number" placeholder="Enter ISBN">
+  <button class="button is-link mt-2" onclick="searchByISBN()">Search</button>
+  <pre id="isbn-result" class="mt-2"></pre>
+</div>
+
+<div class="box" id="search-author">
+  <h2 class="subtitle">Task 3: Search by Author</h2>
+  <input id="author-input" class="input" type="text" placeholder="Enter Author">
+  <button class="button is-link mt-2" onclick="searchByAuthor()">Search</button>
+  <pre id="author-result" class="mt-2"></pre>
+</div>
+
+<div class="box" id="search-title">
+  <h2 class="subtitle">Task 4: Search by Title</h2>
+  <input id="title-input" class="input" type="text" placeholder="Enter Title">
+  <button class="button is-link mt-2" onclick="searchByTitle()">Search</button>
+  <pre id="title-result" class="mt-2"></pre>
+</div>
+
+<div class="box" id="search-review">
+  <h2 class="subtitle">Task 5, 8, 9: Manage Reviews</h2>
+  <input id="review-isbn" class="input" type="number" placeholder="ISBN">
+  <input id="review-user" class="input mt-2" type="text" placeholder="User Name">
+  <input id="review-text" class="input mt-2" type="text" placeholder="Review Text">
+  <div class="buttons mt-2">
+    <button class="button is-success" onclick="addReview()">Add/Modify Review</button>
+    <button class="button is-danger" onclick="deleteReview()">Delete Review</button>
+  </div>
+  <pre id="review-result" class="mt-2"></pre>
+</div>
+
+<!-- Async Section -->
+<div class="box" id="async-section">
+  <h2 class="subtitle">Task 10: Async Book List</h2>
+  <button class="button is-info" onclick="getAllBooksAsync()">Get All Books Async</button>
+  <pre id="async-result" class="mt-2"></pre>
+</div>
+
+<!-- Promises Sections -->
+<div class="box" id="promise-isbn">
+  <h2 class="subtitle">Task 11: ISBN with Promises</h2>
+  <input id="isbn-promise" class="input" type="number" placeholder="Enter ISBN">
+  <button class="button is-info mt-2" onclick="getBookByISBNPromise()">Search</button>
+  <pre id="promise-isbn-result" class="mt-2"></pre>
+</div>
+
+<div class="box" id="promise-author">
+  <h2 class="subtitle">Task 12: Author with Promises</h2>
+  <input id="author-promise" class="input" type="text" placeholder="Enter Author">
+  <button class="button is-info mt-2" onclick="getBooksByAuthorPromise()">Search</button>
+  <pre id="promise-author-result" class="mt-2"></pre>
+</div>
+
+<div class="box" id="promise-title">
+  <h2 class="subtitle">Task 13: Title with Promises</h2>
+  <input id="title-promise" class="input" type="text" placeholder="Enter Title">
+  <button class="button is-info mt-2" onclick="getBooksByTitlePromise()">Search</button>
+  <pre id="promise-title-result" class="mt-2"></pre>
+</div>
+
+<!-- Excel-style Table -->
+<div class="box" id="table-section">
+  <h2 class="subtitle">All Books Table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ISBN</th>
+        <th>Author</th>
+        <th>Title</th>
+        <th>Reviews</th>
+      </tr>
+    </thead>
+    <tbody id="book-tbody"></tbody>
+  </table>
+</div>
+
+</div>
+</section>
+
+<script>
+let books = {
+  9780435905275: { author: "Chinua Achebe", title: "Things Fall Apart", reviews: { "Alice": "A timeless classic", "Bob": "Powerful storytelling" } },
+  9780486401589: { author: "Hans Christian Andersen", title: "Fairy Tales", reviews: { "Cathy": "Magical stories", "Dave": "Beautiful tales" } },
+  9780140448955: { author: "Dante Alighieri", title: "The Divine Comedy", reviews: { "Eve": "Epic journey", "Frank": "Dense but rewarding" } },
+  9780140441000: { author: "Unknown", title: "The Epic Of Gilgamesh", reviews: { "Grace": "Ancient storytelling", "Henry": "Fascinating" } },
+  9780199532254: { author: "Unknown", title: "The Book Of Job", reviews: { "Ivy": "Deeply philosophical", "Jack": "Compelling narrative" } },
+  9780140449312: { author: "Unknown", title: "One Thousand and One Nights", reviews: { "Karen": "Enchanting stories", "Leo": "Mesmerizing tales" } },
+  9780140447622: { author: "Unknown", title: "Njál's Saga", reviews: { "Mia": "Epic Icelandic saga", "Nate": "Complex and gripping" } },
+  9780141439518: { author: "Jane Austen", title: "Pride and Prejudice", reviews: { "Olivia": "Witty and romantic", "Peter": "Characters feel real" } },
+  9780140448803: { author: "Honoré de Balzac", title: "Le Père Goriot", reviews: { "Quinn": "Masterful depiction", "Rachel": "Intense and brilliant" } },
+  9780141182495: { author: "Samuel Beckett", title: "Molloy, Malone Dies, The Unnamable", reviews: { "Steve": "Challenging work", "Tina": "Uniquely haunting" } }
+};
+
+let users = {};
+
+function displayTable() {
+  const tbody = document.getElementById('book-tbody');
+  tbody.innerHTML = '';
+  for (let isbn in books) {
+    const book = books[isbn];
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${isbn}</td><td>${book.author}</td><td>${book.title}</td><td>${Object.entries(book.reviews).map(([u,r])=>u+": "+r).join("; ")}</td>`;
+    tbody.appendChild(row);
+  }
+}
+
+// User registration/login
+function registerUser() {
+  const u=document.getElementById('reg-username').value;
+  const p=document.getElementById('reg-password').value;
+  const r=document.getElementById('reg-result');
+  if(!u||!p){r.innerHTML='Enter username and password';return;}
+  if(users[u]){r.innerHTML='User already exists';return;}
+  users[u]=p;r.innerHTML=`User ${u} registered`;
+}
+function loginUser() {
+  const u=document.getElementById('login-username').value;
+  const p=document.getElementById('login-password').value;
+  const r=document.getElementById('login-result');
+  if(users[u]&&users[u]===p){r.innerHTML=`Login successful! Welcome ${u}`;}
+  else r.innerHTML='Invalid username or password';
+}
+
+// Search Tasks
+function searchByISBN(){
+  const isbn=document.getElementById('isbn-input').value;
+  const res=document.getElementById('isbn-result');
+  res.innerHTML=books[isbn]?JSON.stringify({[isbn]:books[isbn]},null,2):'Book not found';
+}
+function searchByAuthor(){
+  const a=document.getElementById('author-input').value.toLowerCase();
+  const res=document.getElementById('author-result');
+  const f=Object.fromEntries(Object.entries(books).filter(([_,b])=>b.author.toLowerCase()===a));
+  res.innerHTML=Object.keys(f).length?JSON.stringify(f,null,2):'No books found';
+}
+function searchByTitle(){
+  const t=document.getElementById('title-input').value.toLowerCase();
+  const res=document.getElementById('title-result');
+  const f=Object.fromEntries(Object.entries(books).filter(([_,b])=>b.title.toLowerCase()===t));
+  res.innerHTML=Object.keys(f).length?JSON.stringify(f,null,2):'No books found';
+}
+
+// Reviews
+function addReview(){
+  const i=document.getElementById('review-isbn').value;
+  const u=document.getElementById('review-user').value;
+  const r=document.getElementById('review-text').value;
+  const res=document.getElementById('review-result');
+  if(books[i]){books[i].reviews[u]=r;res.innerHTML=`Review added/modified for ${i}`;displayTable();}
+  else res.innerHTML='Book not found';
+}
+function deleteReview(){
+  const i=document.getElementById('review-isbn').value;
+  const u=document.getElementById('review-user').value;
+  const res=document.getElementById('review-result');
+  if(books[i]&&books[i].reviews[u]){delete books[i].reviews[u];res.innerHTML=`Review deleted for ${i}`;displayTable();}
+  else res.innerHTML='Review not found';
+}
+
+// Async
+async function getAllBooksAsync(){
+  const res=document.getElementById('async-result');
+  await new Promise(r=>setTimeout(r,300));
+  res.innerHTML=JSON.stringify(books,null,2);
+}
+
+// Promises
+function getBookByISBNPromise(){
+  const isbn=document.getElementById('isbn-promise').value;
+  const res=document.getElementById('promise-isbn-result');
+  new Promise((resolve,reject)=>{setTimeout(()=>books[isbn]?resolve(books[isbn]):reject('Book not found'),300)})
+  .then(b=>res.innerHTML=JSON.stringify(b,null,2)).catch(e=>res.innerHTML=e);
+}
+function getBooksByAuthorPromise(){
+  const a=document.getElementById('author-promise').value.toLowerCase();
+  const res=document.getElementById('promise-author-result');
+  new Promise(r=>{const f=Object.fromEntries(Object.entries(books).filter(([_,b])=>b.author.toLowerCase()===a));setTimeout(()=>r(f),300);})
+  .then(f=>res.innerHTML=Object.keys(f).length?JSON.stringify(f,null,2):'No books found');
+}
+function getBooksByTitlePromise(){
+  const t=document.getElementById('title-promise').value.toLowerCase();
+  const res=document.getElementById('promise-title-result');
+  new Promise(r=>{const f=Object.fromEntries(Object.entries(books).filter(([_,b])=>b.title.toLowerCase()===t));setTimeout(()=>r(f),300);})
+  .then(f=>res.innerHTML=Object.keys(f).length?JSON.stringify(f,null,2):'No books found');
+}
+
+// Screenshot
+function captureScreenshot(id,filename){
+  html2canvas(document.getElementById(id)).then(canvas=>{
+    const link=document.createElement('a');
+    link.download=filename;
+    link.href=canvas.toDataURL();
+    link.click();
+  });
+}
+
+// Initial render
+displayTable();
+</script>
+</body>
+</html>
